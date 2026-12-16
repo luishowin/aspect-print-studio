@@ -1,0 +1,22 @@
+{
+  "name": "aspect-storefront",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:production": "node scripts/build.mjs --production",
+    "dev": "node scripts/dev.mjs",
+    "preview": "npm run build && wrangler dev --port 8788",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/instrument-sans": "5.3.1",
+    "@fontsource/marcellus": "5.3.1",
+    "sharp": "0.35.6",
+    "wrangler": "4.173.1"
+  }
+}

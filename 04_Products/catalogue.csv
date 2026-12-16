@@ -1,0 +1,24 @@
+sku,design_id,product_name,category,collection,artwork_version,artwork_source,variant,format,dimensions,gelato_product_uid,price_usd,price_status,quality_approval,publication_status
+ASP-WA-001-F1216,ASP-ART-001,Morning in Kyoto,wall-art,landscapes,,,"Framed, 12 × 16 in",framed,12 × 16 in,,59.00,sample,pending,draft
+ASP-WA-001-F1824,ASP-ART-001,Morning in Kyoto,wall-art,landscapes,,,"Framed, 18 × 24 in",framed,18 × 24 in,,89.00,sample,pending,draft
+ASP-WA-001-P1216,ASP-ART-001,Morning in Kyoto,wall-art,landscapes,,,"Unframed, 12 × 16 in",unframed,12 × 16 in,,34.00,sample,pending,draft
+ASP-WA-002-F1216,ASP-ART-002,Terraces at Planting,wall-art,landscapes,,,"Framed, 12 × 16 in",framed,12 × 16 in,,59.00,sample,pending,draft
+ASP-WA-002-F1824,ASP-ART-002,Terraces at Planting,wall-art,landscapes,,,"Framed, 18 × 24 in",framed,18 × 24 in,,89.00,sample,pending,draft
+ASP-WA-002-P1216,ASP-ART-002,Terraces at Planting,wall-art,landscapes,,,"Unframed, 12 × 16 in",unframed,12 × 16 in,,34.00,sample,pending,draft
+ASP-WA-003-F1216,ASP-ART-003,The Indigo Vat,wall-art,trades-and-crafts,,,"Framed, 12 × 16 in",framed,12 × 16 in,,59.00,sample,pending,draft
+ASP-WA-003-F1824,ASP-ART-003,The Indigo Vat,wall-art,trades-and-crafts,,,"Framed, 18 × 24 in",framed,18 × 24 in,,89.00,sample,pending,draft
+ASP-WA-003-P1216,ASP-ART-003,The Indigo Vat,wall-art,trades-and-crafts,,,"Unframed, 12 × 16 in",unframed,12 × 16 in,,34.00,sample,pending,draft
+ASP-WA-004-F1216,ASP-ART-004,"Market Street, Early",wall-art,people-and-customs,,,"Framed, 12 × 16 in",framed,12 × 16 in,,59.00,sample,pending,draft
+ASP-WA-004-P1216,ASP-ART-004,"Market Street, Early",wall-art,people-and-customs,,,"Unframed, 12 × 16 in",unframed,12 × 16 in,,34.00,sample,pending,draft
+ASP-WA-005-F1216,ASP-ART-005,"First Snow, Thatched Roofs",wall-art,seasons,,,"Framed, 12 × 16 in",framed,12 × 16 in,,59.00,sample,pending,draft
+ASP-WA-005-F1824,ASP-ART-005,"First Snow, Thatched Roofs",wall-art,seasons,,,"Framed, 18 × 24 in",framed,18 × 24 in,,89.00,sample,pending,draft
+ASP-WA-005-P1216,ASP-ART-005,"First Snow, Thatched Roofs",wall-art,seasons,,,"Unframed, 12 × 16 in",unframed,12 × 16 in,,34.00,sample,pending,draft
+ASP-WA-006-F1216,ASP-ART-006,Cranes over the Marsh,wall-art,flora-and-fauna,,,"Framed, 12 × 16 in",framed,12 × 16 in,,59.00,sample,pending,draft
+ASP-WA-006-P1216,ASP-ART-006,Cranes over the Marsh,wall-art,flora-and-fauna,,,"Unframed, 12 × 16 in",unframed,12 × 16 in,,34.00,sample,pending,draft
+ASP-TB-001,ASP-ART-007,Camellia Hedge,tote-bags,flora-and-fauna,,,One size,tote,,,28.00,sample,pending,draft
+ASP-TB-002,ASP-ART-008,Boro Patchwork,tote-bags,trades-and-crafts,,,One size,tote,,,28.00,sample,pending,draft
+ASP-TB-003,ASP-ART-009,Inland Sea,tote-bags,landscapes,,,One size,tote,,,28.00,sample,pending,draft
+ASP-TF-001,ASP-ART-010,Bamboo After Rain,thermal-flasks,flora-and-fauna,,,One size,flask,,,36.00,sample,pending,draft
+ASP-TF-002,ASP-ART-011,Autumn on the River,thermal-flasks,seasons,,,One size,flask,,,36.00,sample,pending,draft
+ASP-TF-003,ASP-ART-012,Festival Lanterns,thermal-flasks,people-and-customs,,,One size,flask,,,36.00,sample,pending,draft
+ASP-CA-001,ASP-ART-013,"Twelve Places, Twelve Months",calendars,seasons,,,One size,calendar,,,30.00,sample,pending,draft

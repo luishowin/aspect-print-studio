@@ -1,0 +1,16 @@
+node_modules/
+.wrangler/
+06_Website/dist/
+.env*
+.dev.vars*
+.DS_Store
+.~lock.*
+# Internal business documents
+*.pdf
+# Large masters and private records stay out of git. Back them up separately.
+03_Artwork/**
+!03_Artwork/README.md
+08_Finance/**
+!08_Finance/README.md
+09_Customer_Support/**
+!09_Customer_Support/README.md

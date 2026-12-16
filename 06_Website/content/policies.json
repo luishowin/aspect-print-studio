@@ -1,0 +1,48 @@
+{
+  "shipping": {
+    "title": "Shipping",
+    "summary": "How ASPECT orders are made and delivered within the United States.",
+    "body": [
+      "## Where we ship",
+      "We plan to ship to addresses in the United States. [[Confirm whether Alaska, Hawaii, US territories and PO boxes are included.]]",
+      "## Made to order",
+      "We don’t hold stock. Each item is printed after you order it by our production partner, Gelato. [[Confirm production time for each product.]]",
+      "## Delivery time and cost",
+      "[[Confirm delivery times, shipping methods and prices.]] The shipping cost will be shown before you pay.",
+      "## Tracking",
+      "We’ll email tracking details when your order ships. [[Confirm tracking is available for every product and method.]]",
+      "## Late or missing packages",
+      "If your order doesn’t arrive, contact us and we’ll look into it with the carrier. ASPECT is responsible for putting it right. [[Confirm how many days to wait before reporting.]]"
+    ]
+  },
+  "returns": {
+    "title": "Returns and replacements",
+    "summary": "What to do if something arrives damaged, or isn’t right.",
+    "body": [
+      "## Damaged, faulty or wrong items",
+      "Send us your order number and a photo. We’ll arrange a replacement or refund. [[Confirm the reporting window, and match it to Gelato’s claims period.]]",
+      "## Changed your mind",
+      "Because each item is made for you, change-of-mind returns need a clear rule. [[Decide whether these are accepted, for how long, and who pays return shipping.]]",
+      "## Cancelling an order",
+      "We can cancel an order until it goes into production. [[Confirm the cut-off.]]",
+      "## Refunds",
+      "Refunds go back to your original payment method. [[Confirm timing with the payment provider.]]"
+    ]
+  },
+  "privacy": {
+    "title": "Privacy",
+    "summary": "What ASPECT knows about you, and why.",
+    "body": [
+      "## This preview",
+      "This preview collects no personal information. Your cart is saved only in your own browser. Clearing your browser data removes it.",
+      "## When ordering opens",
+      "We’ll need your name, delivery address, email and order details to fulfil your order. Payment will happen on the payment provider’s own page, so ASPECT will never see or store your card number.",
+      "## Who we’ll share it with",
+      "Our production partner needs your delivery details to print and ship your order. Our payment and email providers will handle the information their service requires. [[List each provider once confirmed.]]",
+      "## How long we’ll keep it",
+      "[[Set retention periods for orders, support messages and accounting records.]]",
+      "## Your choices",
+      "You can ask for a copy of your information, or ask us to correct or delete it. [[Add the contact address, and have this page reviewed against US state privacy laws.]]"
+    ]
+  }
+}
