@@ -20,7 +20,7 @@ These are **working vectors**, traced from `source-mockup.png`, an AI-generated 
 | Terracotta | `#B5533C` | Small touches only, such as the cart count |
 
 ## Type
-Marcellus for headings. Instrument Sans for everything else. Both are free to use under the Open Font License, and are bundled with the site.
+Cormorant Garamond, medium weight, for headings. Instrument Sans for everything else. The logo lettering is a separate drawing based on Marcellus, so it doesn't change with the heading font. Both are free to use under the Open Font License, and are bundled with the site.
 
 ## Voice
 Plain, warm and specific. American spelling on the site. Name the place, plant or craft. Never claim something about a product that hasn't been checked.

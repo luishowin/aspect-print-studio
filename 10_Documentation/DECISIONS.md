@@ -10,6 +10,7 @@
 | Artwork supplied by the owner | Placeholders are marked until it arrives |
 | Look blends the blueprint with the logo mockups | Ivory and sage base, small terracotta touches |
 | Framed prints shown first | Wall art is the flagship |
+| Design preview on GitHub Pages | Free and updates on every push. It can only serve static files, so the real shop still goes to Cloudflare |
 | American spelling on the site | The customers are in the US |
 
 ## Sources checked

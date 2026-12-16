@@ -32,5 +32,12 @@ JPEG, PNG, WebP, AVIF and TIFF all work. The build makes smaller copies and warn
 ## Going public
 `npm run build:production` refuses to run until business details, policies, artwork, prices, approvals and Gelato UIDs are in place, and lists what is missing. Checkout still has to be built first (milestone 2).
 
+## GitHub Pages preview
+Every push to `main` runs the tests, builds the preview and publishes it at https://luishowin.github.io/aspect-print-studio/. The workflow is `.github/workflows/pages.yml`. If a test fails, the published site stays as it was.
+
+The site sits in a subfolder there, so the workflow builds with `--base=/aspect-print-studio`. Leave that option out for a site at the root of its own domain.
+
+GitHub Pages ignores `public/_headers`, so the security headers apply only on Cloudflare. Only committed artwork appears on the published site.
+
 ## Cart
 The browser stores SKUs and quantities only. The checkout server must look up prices itself and never accept a total from the browser.

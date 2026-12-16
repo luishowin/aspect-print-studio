@@ -18,6 +18,8 @@ flowchart LR
 
 Preview builds carry a notice and tell search engines not to index them. Production builds fail until every sample and gap is resolved.
 
+GitHub Pages hosts the preview build. `.github/workflows/pages.yml` tests and publishes it on every push to `main`. The real shop is still planned for Cloudflare, which checkout needs.
+
 ## Planned: milestone 2
 ```mermaid
 sequenceDiagram

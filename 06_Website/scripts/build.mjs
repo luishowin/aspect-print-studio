@@ -17,6 +17,16 @@ const out = resolve(option("out", join(root, "dist")));
 const artwork = resolve(option("artwork", join(root, "artwork")));
 const catalogue = resolve(option("catalogue", join(root, "../04_Products/catalogue.csv")));
 
+// For hosting in a subfolder, such as GitHub Pages: --base=/aspect-print-studio
+const base = option("base", "").replace(/\/+$/, "");
+if (base && !/^(\/[\w.-]+)+$/.test(base)) throw Error("--base must look like /folder");
+const rebase = (html) =>
+  base
+    ? html
+        .replace(/(\s(?:href|src)=")\/(?!\/)/g, `$1${base}/`)
+        .replace(/\ssrcset="([^"]+)"/g, (_, set) => ` srcset="${set.replace(/(^|, )\//g, `$1${base}/`)}"`)
+    : html;
+
 // Check everything first, so a failed build leaves the last good one in place.
 const site = { live, year: new Date().getFullYear(), ...(await load({ root, catalogue, live })) };
 const supplied = await findArtwork(artwork);
@@ -65,7 +75,7 @@ const sitemap = [];
 async function page(route, title, description, body, { noindex = false, head = "" } = {}) {
   const file = join(out, route.endsWith("/") ? route + "index.html" : route);
   await mkdir(dirname(file), { recursive: true });
-  await writeFile(file, layout({ site, route, title, description, body, noindex, head }));
+  await writeFile(file, rebase(layout({ site, route, title, description, body, noindex, head })));
   if (!noindex) sitemap.push(route);
 }
 
@@ -91,7 +101,7 @@ await writeFile(
   JSON.stringify(
     Object.fromEntries(
       site.designs.flatMap((d) =>
-        d.variants.map((v) => [v.sku, { title: d.title, variant: v.variant, kind: d.category.singular, price: v.price, url: d.url, image: d.image.srcset?.split(" ")[0] ?? d.image.src }]),
+        d.variants.map((v) => [v.sku, { title: d.title, variant: v.variant, kind: d.category.singular, price: v.price, url: base + d.url, image: base + (d.image.srcset?.split(" ")[0] ?? d.image.src) }]),
       ),
     ),
   ),

@@ -53,5 +53,5 @@ export const prose = (blocks) =>
 // Several designs make a grid; a single one gets a wide feature panel.
 export const group = (designs, level = 3) =>
   designs.length === 1
-    ? `<article class="feature"><a href="${designs[0].url}">${visual(designs[0], { decorative: true, sizes: "45vw" })}<div><h${level}>${e(designs[0].title)}</h${level}><p>${e(designs[0].brief)}</p><p>${e(designs[0].story)}</p><p class="price">${money(designs[0].from)}</p></div></a></article>`
+    ? `<article class="feature"><a href="${designs[0].url}">${visual(designs[0], { decorative: true, sizes: "45vw" })}<div><h${level}>${e(designs[0].title)}</h${level}><p>${e(designs[0].brief)}</p><p>${e(designs[0].story)}</p><p class="price">${priceLabel(designs[0])}</p></div></a></article>`
     : `<div class="grid three">${designs.map((d) => card(d, { level })).join("")}</div>`;

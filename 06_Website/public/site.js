@@ -1,6 +1,10 @@
 import * as cart from "./cart.js";
+import { setupMenu } from "./menu.js";
+import { setupReveal } from "./reveal.js";
 
 const $ = (selector, root = document) => root.querySelector(selector);
+// The folder this script is served from, so links work at a domain root or in a subfolder.
+const base = new URL(".", import.meta.url).pathname;
 let storage = null;
 try { storage = window.localStorage; } catch { /* storage is blocked */ }
 
@@ -19,12 +23,8 @@ function showCount() {
   badge.parentElement.setAttribute("aria-label", n ? `Cart, ${n} ${n === 1 ? "item" : "items"}` : "Cart, empty");
 }
 
-// Mobile menu: close on Escape or on a tap outside.
-const menu = $(".menu");
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && menu.open) { menu.open = false; $("summary", menu).focus(); }
-});
-document.addEventListener("click", (event) => { if (menu.open && !menu.contains(event.target)) menu.open = false; });
+setupMenu($(".menu"));
+setupReveal();
 
 const form = $("[data-add]");
 if (form) {
@@ -48,7 +48,7 @@ if (form) {
       return;
     }
     const full = cart.count(before) === cart.count(after);
-    message.replaceChildren(full ? `That’s the most you can add of this item (${cart.MAX}). ` : "Added. ", el("a", { href: "/cart/", textContent: "View cart" }));
+    message.replaceChildren(full ? `That’s the most you can add of this item (${cart.MAX}). ` : "Added. ", el("a", { href: `${base}cart/`, textContent: "View cart" }));
     showCount();
   });
 }
@@ -56,7 +56,7 @@ if (form) {
 let catalogue;
 const getCatalogue = async () => {
   if (catalogue) return catalogue;
-  const response = await fetch("/catalogue.json");
+  const response = await fetch(`${base}catalogue.json`);
   if (!response.ok) throw Error("catalogue unavailable");
   return (catalogue = await response.json());
 };
@@ -91,7 +91,7 @@ async function showCart(page, focusKey) {
   if (withdrawn) { cart.write(storage, items); showCount(); }
   const note = withdrawn ? el("p", { className: "draft", textContent: "Something in your cart is no longer available, so we removed it." }) : null;
   if (!items.length) {
-    const link = el("a", { className: "button", href: "/shop/", textContent: "Browse the shop" });
+    const link = el("a", { className: "button", href: `${base}shop/`, textContent: "Browse the shop" });
     page.replaceChildren(...[note, el("p", { className: "lead", textContent: "Nothing here yet." }), link].filter(Boolean));
     if (focusKey) link.focus();
     return;
@@ -103,7 +103,7 @@ async function showCart(page, focusKey) {
       el("h2", { textContent: "Summary" }),
       row("Subtotal", cart.money(cart.subtotal(items, catalogue)), true),
       el("small", { textContent: "Shipping and any tax are worked out at checkout." }),
-      el("a", { className: "button", href: "/checkout/", textContent: "Check out" }))));
+      el("a", { className: "button", href: `${base}checkout/`, textContent: "Check out" }))));
   if (focusKey) {
     const same = [...page.querySelectorAll("button")].find((b) => b.dataset.key === focusKey && !b.disabled);
     (same ?? $(".lines button:not(:disabled)", page)).focus();

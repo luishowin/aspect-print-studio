@@ -47,6 +47,26 @@ test("the preview build is complete, private and free of broken links", async (t
   }
 });
 
+test("a subfolder build keeps every address inside the subfolder", async (t) => {
+  const dir = await scratch(t), out = join(dir, "out"), art = join(dir, "art"), base = "/studio";
+  await sharp({ create: { width: 1200, height: 1600, channels: 3, background: "#5B7165" } }).jpeg().toFile(join(art, "ASP-ART-001.jpg"));
+  await build(`--out=${out}`, `--artwork=${art}`, `--base=${base}/`);
+  const exists = (url) => {
+    assert.ok(url.startsWith(`${base}/`), url);
+    const path = url.slice(base.length).split(/[?#]/)[0];
+    return access(join(out, path, path.endsWith("/") ? "index.html" : ""));
+  };
+  for (const page of await files(out, ".html")) {
+    const html = await readFile(join(out, page), "utf8");
+    const sets = [...html.matchAll(/srcset="([^"]+)"/g)].flatMap((m) => m[1].split(", ").map((s) => s.split(" ")[0]));
+    for (const url of [...[...html.matchAll(/(?:href|src)="(\/[^"]*)"/g)].map((m) => m[1]), ...sets]) await exists(url);
+  }
+  for (const item of Object.values(JSON.parse(await readFile(join(out, "catalogue.json"), "utf8")))) { await exists(item.url); await exists(item.image); }
+  assert.doesNotMatch(await readFile(join(out, "site.css"), "utf8"), /url\(\//);
+  for (const f of await files(out, ".js")) assert.doesNotMatch(await readFile(join(out, f), "utf8"), /["'`]\/[a-z]/, f);
+  await assert.rejects(build(`--out=${out}`, "--base=studio"), /must look like/);
+});
+
 test("supplier and cost data never reach the site", async (t) => {
   const dir = await scratch(t), out = join(dir, "out"), csv = join(dir, "catalogue.csv");
   const lines = (await readFile(CSV, "utf8")).trim().split("\n");

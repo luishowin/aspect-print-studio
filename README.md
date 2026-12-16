@@ -6,6 +6,8 @@
 
 > **Status: design preview.** Artwork, prices and product details are samples. Payments and fulfilment aren't connected, so nothing can be bought.
 
+**[See the live preview](https://luishowin.github.io/aspect-print-studio/)**, updated on every push to `main`.
+
 ## Run it
 You need [Node.js](https://nodejs.org) 22.13 or newer.
 
@@ -51,4 +53,4 @@ The other numbered folders organise research, artwork masters, marketing, operat
 Hosted checkout, an order record, and Gelato draft orders approved by hand. See the [architecture notes](10_Documentation/ARCHITECTURE.md#planned-milestone-2).
 
 ## Rights
-Copyright © 2026 ASPECT. All rights reserved. The code is public to read, but no license is granted to reuse the code, brand, logo or artwork. Marcellus and Instrument Sans are included under the SIL Open Font License; see [`06_Website/public/fonts`](06_Website/public/fonts).
+Copyright © 2026 ASPECT. All rights reserved. The code is public to read, but no license is granted to reuse the code, brand, logo or artwork. Cormorant Garamond and Instrument Sans are included under the SIL Open Font License; see [`06_Website/public/fonts`](06_Website/public/fonts).

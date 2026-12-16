@@ -5,9 +5,8 @@ const logo = (tone) => `<img src="/assets/aspect-horizontal-${tone}.svg" alt="AS
 
 export function layout({ site, route, title, description, body, noindex, head = "" }) {
   const { business, live, categories } = site;
-  const links = nav
-    .map(([href, label]) => `<a href="${href}"${route.startsWith(href) ? ` aria-current="${route === href ? "page" : "true"}"` : ""}>${label}</a>`)
-    .join("");
+  const current = (href) => (route.startsWith(href) ? ` aria-current="${route === href ? "page" : "true"}"` : "");
+  const links = nav.map(([href, label]) => `<a href="${href}"${current(href)}>${label}</a>`).join("");
   const full = route === "/" ? `${business.name}. ${business.tagline}` : `${title} | ${business.name}`;
   const canonical = live ? `<link rel="canonical" href="${e(business.origin + route)}"><meta property="og:url" content="${e(business.origin + route)}">` : "";
   return `<!doctype html>
@@ -21,7 +20,7 @@ export function layout({ site, route, title, description, body, noindex, head = 
 ${!live || noindex ? '<meta name="robots" content="noindex,nofollow">' : ""}${canonical}
 <meta property="og:title" content="${e(full)}"><meta property="og:description" content="${e(description)}"><meta property="og:type" content="website">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 <script type="module" src="/site.js"></script>${head}
 </head>
@@ -32,7 +31,11 @@ ${live ? "" : '<p class="notice">Design preview. Artwork, prices and product det
   <a class="brand" href="/">${logo("ink")}</a>
   <nav class="main-nav" aria-label="Main">${links}</nav>
   <a class="cart-link" href="/cart/">${icon("bag")}<span>Cart</span><span class="cart-count" data-cart-count hidden></span></a>
-  <details class="menu"><summary aria-label="Menu"><span></span><span></span></summary><nav aria-label="Menu">${links}</nav></details>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary><nav aria-label="Menu">
+    <a class="menu-logo" href="/">${logo("ivory")}</a>
+    <ul class="menu-main">${nav.map(([href, label]) => `<li><a href="${href}"${current(href)}><span>${label}</span></a></li>`).join("")}</ul>
+    <ul class="menu-more"><li><a href="/cart/">Cart</a></li><li><a href="/contact/">Contact</a></li><li><a href="/shipping/">Shipping</a></li><li><a href="/returns/">Returns</a></li></ul>
+  </nav></details>
 </div></header>
 <main id="main" tabindex="-1">${body}</main>
 <footer class="site-footer"><div class="wrap">
