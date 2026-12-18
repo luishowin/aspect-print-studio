@@ -4,6 +4,9 @@ import { readFile, readdir } from "node:fs/promises";
 const SUPPLY = { width: 3600, height: 4800 }; // 12 x 16 in at 300 dpi
 export const FORMATS = {
   framed: SUPPLY,
+  wood: SUPPLY,
+  canvas: SUPPLY,
+  metal: SUPPLY,
   unframed: SUPPLY,
   tote: { width: 3600, height: 4200 },
   flask: { width: 2700, height: 3000 },
@@ -57,7 +60,7 @@ export async function load({ root, catalogue, live }) {
 
   for (const row of rows) {
     const at = `catalogue.csv ${row.sku || "(no SKU)"}`;
-    if (!/^ASP-(WA|TB|TF|CA)-[A-Z0-9-]+$/.test(row.sku)) problems.push(`${at}: SKU is missing or malformed`);
+    if (!/^ASP-(WA|WP|FC|MP|TB|TF|CA)-[A-Z0-9-]+$/.test(row.sku)) problems.push(`${at}: SKU is missing or malformed`);
     if (seen.has(row.sku)) problems.push(`${at}: duplicate SKU`);
     seen.add(row.sku);
     if (!known.has(row.design_id)) problems.push(`${at}: no design ${row.design_id} in designs.json`);
@@ -91,8 +94,10 @@ export async function load({ root, catalogue, live }) {
     })
     .filter(Boolean);
 
+  // Categories and collections appear only while something in them is on show.
+  const used = (all, key) => [...all.values()].filter((entry) => designs.some((d) => d[key] === entry));
   if (live) assertReady({ business, policies, content, rows: visible });
-  return { business, journal: journal.filter((p) => !live || p.status === "approved"), policies, designs, categories: [...categories.values()], collections: [...collections.values()] };
+  return { business, journal: journal.filter((p) => !live || p.status === "approved"), policies, designs, categories: used(categories, "category"), collections: used(collections, "collection") };
 }
 
 // A public build must not contain sample prices, gaps or unapproved products.
@@ -115,13 +120,15 @@ function assertReady({ business, policies, content, rows }) {
   if (missing.length) throw Error("Not ready for a production build:\n- " + missing.join("\n- "));
 }
 
-// artwork/ASP-ART-001.jpg is the artwork; ASP-ART-001-2.jpg onwards are extra photos.
+// artwork/ASP-ART-001.jpg is the artwork; ASP-ART-001-2.jpg onwards are photos of the product.
+export const SITE_IMAGES = ["home-hero", "art-islands", "sakura-sprig", "season-spring", "season-summer", "season-autumn", "season-winter"];
+const NAMES = new RegExp(`^(ASP-ART-\\d{3}|${SITE_IMAGES.join("|")})(?:-(\\d+))?\\.(jpe?g|png|webp|avif|tiff?)$`, "i");
 export async function findArtwork(folder) {
   const found = new Map();
   for (const file of (await readdir(folder).catch(() => [])).sort()) {
-    const match = file.match(/^(ASP-ART-\d{3}|home-hero)(?:-(\d+))?\.(jpe?g|png|webp|avif|tiff?)$/i);
+    const match = file.match(NAMES);
     if (!match) continue;
-    const key = match[1].toLowerCase() === "home-hero" ? "home-hero" : match[1].toUpperCase();
+    const key = SITE_IMAGES.includes(match[1].toLowerCase()) ? match[1].toLowerCase() : match[1].toUpperCase();
     const entry = found.get(key) ?? { main: null, extra: [] };
     if (match[2]) entry.extra.push({ file, order: Number(match[2]) });
     else if (entry.main) throw Error(`artwork/: both ${entry.main} and ${file} claim to be ${key}`);

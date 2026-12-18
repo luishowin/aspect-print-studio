@@ -13,6 +13,13 @@
 | Design preview on GitHub Pages | Free and updates on every push. It can only serve static files, so the real shop still goes to Cloudflare |
 | American spelling on the site | The customers are in the US |
 
+## 18 December 2026
+| Decision | Why |
+| --- | --- |
+| Site rebuilt around the Quiet Bloom mockup | Supplied by the owner, with finished artwork |
+| Four seasonal collections replace the five themes | They match the mockup and the new artwork |
+| First 13 placeholder designs archived, not deleted | They had no artwork. Set them back to draft in the catalogue to restore them |
+
 ## Sources checked
 - Stripe and Kenya: https://paystack.com/stripe/kenya
 - PayPal Business in Kenya: https://www.worldfirst.com/af/blog/business-banking-insights/paypal-business-nigeria-morocco-kenya/

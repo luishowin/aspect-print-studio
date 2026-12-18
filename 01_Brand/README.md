@@ -12,12 +12,12 @@ These are **working vectors**, traced from `source-mockup.png`, an AI-generated 
 ## Color
 | Name | Hex | Use |
 | --- | --- | --- |
-| Ivory | `#F7F4ED` | Page background |
-| Ink | `#2F3832` | Text, buttons, footer |
-| Sage | `#5B7165` | Main accent |
-| Pale sage | `#D9E1D6` | Large quiet areas |
-| Deep green | `#3C4B42` | Feature bands, favicon |
-| Terracotta | `#B5533C` | Small touches only, such as the cart count |
+| Ivory | `#FAF8F5` | Page background. `#F7F4F0` for the header and newsletter |
+| Ink | `#26251F` | Text, buttons, footer |
+| Sage | `#52694D` | Subscribe button, small labels |
+| Sand | `#ECE5DC` | Large quiet areas |
+| Deep green | `#2A312B` | Feature bands, dark buttons |
+| Terracotta | `#A44C3D` | The main homepage button and small touches |
 
 ## Type
 Cormorant Garamond, medium weight, for headings. Instrument Sans for everything else. The logo lettering is a separate drawing based on Marcellus, so it doesn't change with the heading font. Both are free to use under the Open Font License, and are bundled with the site.

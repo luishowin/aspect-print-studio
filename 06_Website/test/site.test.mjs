@@ -27,7 +27,7 @@ test("the preview build is complete, private and free of broken links", async (t
   const dir = await scratch(t), out = join(dir, "out");
   await build(`--out=${out}`, `--artwork=${join(dir, "art")}`);
   const pages = await files(out, ".html");
-  assert.ok(pages.length >= 35, `${pages.length} pages`);
+  assert.ok(pages.length >= 33, `${pages.length} pages`);
   const titles = new Set();
   for (const page of pages) {
     const html = await readFile(join(out, page), "utf8");
@@ -49,7 +49,7 @@ test("the preview build is complete, private and free of broken links", async (t
 
 test("a subfolder build keeps every address inside the subfolder", async (t) => {
   const dir = await scratch(t), out = join(dir, "out"), art = join(dir, "art"), base = "/studio";
-  await sharp({ create: { width: 1200, height: 1600, channels: 3, background: "#5B7165" } }).jpeg().toFile(join(art, "ASP-ART-001.jpg"));
+  await sharp({ create: { width: 1200, height: 1600, channels: 3, background: "#5B7165" } }).jpeg().toFile(join(art, "ASP-ART-014.jpg"));
   await build(`--out=${out}`, `--artwork=${art}`, `--base=${base}/`);
   const exists = (url) => {
     assert.ok(url.startsWith(`${base}/`), url);
@@ -83,9 +83,10 @@ test("the catalogue matches the launch plan", async () => {
   const rows = parseCsv(await readFile(CSV, "utf8"));
   assert.ok(!Object.keys(rows[0]).some((key) => /cost|margin/.test(key)), "costs belong in 08_Finance, not a public file");
   assert.equal(new Set(rows.map((r) => r.sku)).size, rows.length);
-  assert.ok(rows.length >= 19 && rows.length <= 25, `${rows.length} variants`);
-  const designs = (category) => new Set(rows.filter((r) => r.category === category).map((r) => r.design_id)).size;
-  assert.deepEqual(["wall-art", "tote-bags", "thermal-flasks", "calendars"].map(designs), [6, 3, 3, 1]);
+  const shown = rows.filter((r) => r.publication_status !== "archived");
+  assert.equal(shown.length, 18);
+  const designs = (category) => new Set(shown.filter((r) => r.category === category).map((r) => r.design_id)).size;
+  assert.deepEqual(["wood-prints", "framed-canvases", "metal-framed-posters", "calendars", "tote-bags"].map(designs), [3, 3, 2, 1, 1]);
 });
 
 test("bad product data stops the build and keeps the last good site", async (t) => {
@@ -108,19 +109,19 @@ test("a production build refuses samples and gaps", async (t) => {
 test("supplied artwork and photos replace placeholders", async (t) => {
   const dir = await scratch(t), out = join(dir, "out"), art = join(dir, "art");
   const picture = (file, width, height) => sharp({ create: { width, height, channels: 3, background: "#5B7165" } }).jpeg().toFile(join(art, file));
-  await picture("ASP-ART-001.jpg", 1200, 1600);
-  await picture("ASP-ART-001-10.jpg", 900, 600);
-  await picture("ASP-ART-001-2.jpg", 700, 900);
+  await picture("ASP-ART-014.jpg", 1200, 1600);
+  await picture("ASP-ART-014-10.jpg", 900, 600);
+  await picture("ASP-ART-014-2.jpg", 700, 900);
   await picture("home-hero.jpg", 2000, 1100);
   const { stdout, stderr } = await build(`--out=${out}`, `--artwork=${art}`);
-  assert.match(stdout, /12 waiting for artwork/);
+  assert.match(stdout, /9 waiting for artwork/);
   assert.match(stderr, /1200 x 1600.*needed for print/);
-  const html = await readFile(join(out, "shop/morning-in-kyoto/index.html"), "utf8");
+  const html = await readFile(join(out, "shop/sakura-branch/index.html"), "utf8");
   assert.doesNotMatch(html, /Artwork to come/);
-  assert.ok(html.indexOf("asp-art-001-2-") < html.indexOf("asp-art-001-10-"), "photos stay in number order");
-  assert.match(await readFile(join(out, "index.html"), "utf8"), /home-hero-1600\.webp/);
-  assert.equal((await sharp(join(out, "assets/art/asp-art-001-480.webp")).metadata()).width, 480);
-  await copyFile(join(art, "ASP-ART-001.jpg"), join(art, "ASP-ART-001.png"));
+  assert.ok(html.indexOf("asp-art-014-2-") < html.indexOf("asp-art-014-10-"), "photos stay in number order");
+  assert.match(await readFile(join(out, "index.html"), "utf8"), /home-hero-2000\.webp/);
+  assert.equal((await sharp(join(out, "assets/art/asp-art-014-480.webp")).metadata()).width, 480);
+  await copyFile(join(art, "ASP-ART-014.jpg"), join(art, "ASP-ART-014.png"));
   await assert.rejects(findArtwork(art), /both/);
 });
 

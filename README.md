@@ -1,8 +1,8 @@
 # ASPECT
 
-**Elevate your space.** A storefront for Japanese-inspired wall art, tote bags, thermal flasks and calendars, made for US customers and printed to order.
+**Elevate your space.** A storefront for Japanese-inspired wood prints, framed canvases, posters, calendars and tote bags, made for US customers and printed to order.
 
-![The ASPECT homepage, with framed prints above a wooden console](10_Documentation/images/home.png)
+![The ASPECT homepage, with three framed prints in a sunlit room](10_Documentation/images/home.png)
 
 > **Status: design preview.** Artwork, prices and product details are samples. Payments and fulfilment aren't connected, so nothing can be bought.
 
@@ -29,9 +29,9 @@ Open http://localhost:5500. The page refreshes whenever you save a change.
 | `npm run build:production` | Public build. Refuses to run until samples and gaps are resolved |
 
 ## What's inside
-- 13 sample designs with 23 variants, in four categories and five collections
+- 10 sample designs with 18 variants, in five categories and four seasonal collections
 - Product pages with a variant picker, and a cart saved in the browser
-- Our Story, a journal, and draft policies with their open questions highlighted
+- Search, an About page, Inspirations articles, and draft policies with their open questions highlighted
 - Plain HTML, CSS and JavaScript in the browser, with no framework
 - Keyboard access, reduced-motion support, and pages readable without JavaScript
 

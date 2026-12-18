@@ -1,8 +1,8 @@
 // Scroll reveal. Only content that starts below the screen is hidden, so nothing
 // visible flickers, and without JavaScript everything is simply there.
 const TARGETS = [
-  ".section-head", ".grid > .card", ".tile", ".feature", ".post", ".collection", ".shelf > h2",
-  ".themes h2", ".themes li", ".story > div", ".subject h2", ".subject h2 + div", ".story-band img", ".gallery > img",
+  ".section-head", ".center-head", ".season", ".category", ".islands-text", ".grid > .card", ".feature", ".post", ".collection", ".shelf > h2",
+  ".subject h2", ".subject h2 + div", ".story-band img", ".gallery > img",
 ].join(",");
 const STEP = 90; // ms between neighbors
 const LONGEST_WAIT = 450;

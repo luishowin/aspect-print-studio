@@ -1,30 +1,310 @@
 {
   "categories": [
-    { "slug": "wall-art", "name": "Wall art", "singular": "Wall art", "line": "Framed prints and unframed posters. The center of everything we make.", "materials": "Paper weight, frame wood and glazing to be confirmed.", "care": "Keep out of direct sunlight and damp rooms. Dust the frame with a dry cloth." },
-    { "slug": "tote-bags", "name": "Tote bags", "singular": "Tote bag", "line": "Plants, patterns and coastlines for carrying the everyday.", "materials": "Fabric, weight and handle length to be confirmed.", "care": "Washing instructions to be confirmed." },
-    { "slug": "thermal-flasks", "name": "Thermal flasks", "singular": "Thermal flask", "line": "Drinkware with compositions drawn to wrap around a curve.", "materials": "Capacity, steel grade and lid type to be confirmed.", "care": "Washing instructions to be confirmed." },
-    { "slug": "calendars", "name": "Calendars", "singular": "Calendar", "line": "A place, a season and a story for every month.", "materials": "Paper, binding and calendar year to be confirmed.", "care": "Store flat before hanging." }
+    {
+      "slug": "wood-prints",
+      "name": "Wood prints",
+      "singular": "Wood print",
+      "line": "Japanese landscapes and blossom in warm wooden frames.",
+      "materials": "Paper weight, frame wood and glazing to be confirmed.",
+      "care": "Keep out of direct sunlight and damp rooms. Dust the frame with a dry cloth."
+    },
+    {
+      "slug": "framed-canvases",
+      "name": "Framed canvases",
+      "singular": "Framed canvas",
+      "line": "Canvas with a slim wooden edge, for the wall you look at most.",
+      "materials": "Canvas weight and frame wood to be confirmed.",
+      "care": "Keep out of direct sunlight and damp rooms. Dust the frame with a dry cloth."
+    },
+    {
+      "slug": "metal-framed-posters",
+      "name": "Metal-framed posters",
+      "singular": "Metal-framed poster",
+      "line": "Tall compositions held in a fine black frame.",
+      "materials": "Paper weight, frame metal and glazing to be confirmed.",
+      "care": "Keep out of direct sunlight and damp rooms. Dust the frame with a dry cloth."
+    },
+    {
+      "slug": "calendars",
+      "name": "Calendars",
+      "singular": "Calendar",
+      "line": "A view of Japan for the desk, all year.",
+      "materials": "Paper, binding and calendar year to be confirmed.",
+      "care": "Keep dry and out of direct sunlight."
+    },
+    {
+      "slug": "tote-bags",
+      "name": "Tote bags",
+      "singular": "Tote bag",
+      "line": "Art to carry, on everyday canvas.",
+      "materials": "Fabric, weight and handle length to be confirmed.",
+      "care": "Washing instructions to be confirmed."
+    },
+    {
+      "slug": "wall-art",
+      "name": "Wall art",
+      "singular": "Wall art",
+      "line": "Framed prints and unframed posters. The center of everything we make.",
+      "materials": "Paper weight, frame wood and glazing to be confirmed.",
+      "care": "Keep out of direct sunlight and damp rooms. Dust the frame with a dry cloth."
+    },
+    {
+      "slug": "thermal-flasks",
+      "name": "Thermal flasks",
+      "singular": "Thermal flask",
+      "line": "Drinkware with compositions drawn to wrap around a curve.",
+      "materials": "Capacity, steel grade and lid type to be confirmed.",
+      "care": "Washing instructions to be confirmed."
+    }
   ],
   "collections": [
-    { "slug": "landscapes", "name": "Landscapes", "line": "Mountains, terraces, islands and quiet city edges.", "intro": "About two thirds of Japan is forested, and most of the rest is farmed, built on or bordered by sea. These designs look at how people and terrain meet." },
-    { "slug": "people-and-customs", "name": "People and customs", "line": "Markets, festivals and the rhythm of ordinary days.", "intro": "Culture is mostly daily life. This collection looks at streets, stalls and gatherings before it looks at monuments." },
-    { "slug": "seasons", "name": "Seasons", "line": "Blossom, rain, red leaves and the hush after snow.", "intro": "Japan’s traditional calendar splits the year into twenty-four solar terms, and those into seventy-two shorter ones. Small changes are worth noticing." },
-    { "slug": "trades-and-crafts", "name": "Trades and crafts", "line": "Indigo, mended cloth, clay, wood and paper.", "intro": "Skills passed from hand to hand, shown through their tools, materials and patience." },
-    { "slug": "flora-and-fauna", "name": "Flora and fauna", "line": "Camellias, bamboo, cranes and wild marshland.", "intro": "Plants and animals that shape gardens, textiles and stories across the Japanese islands." }
+    {
+      "slug": "spring",
+      "name": "Spring",
+      "native": "Haru",
+      "mood": "Renewal",
+      "line": "Blossom, soft light and lakes after the thaw.",
+      "intro": "Cherry blossom lasts only a week or two in any one place, which is much of the reason people gather to see it. These are designs about beginnings."
+    },
+    {
+      "slug": "summer",
+      "name": "Summer",
+      "native": "Natsu",
+      "mood": "Vitality",
+      "line": "Hydrangeas in the rain and the pull of the sea.",
+      "intro": "Summer in Japan starts with rain. Gardens thicken, hydrangeas open, and the coast comes into its own."
+    },
+    {
+      "slug": "autumn",
+      "name": "Autumn",
+      "native": "Aki",
+      "mood": "Contemplation",
+      "line": "Red maple, still water and long evening light.",
+      "intro": "Autumn color begins in the north and the high mountains, then moves south over several weeks. These designs follow it."
+    },
+    {
+      "slug": "winter",
+      "name": "Winter",
+      "native": "Fuyu",
+      "mood": "Stillness",
+      "line": "Snow on pine, and mountains in clear air.",
+      "intro": "Cold, dry air makes winter one of the best times to see Mount Fuji from a distance. This is the quietest of the four collections."
+    },
+    {
+      "slug": "landscapes",
+      "name": "Landscapes",
+      "line": "Mountains, terraces, islands and quiet city edges.",
+      "intro": "About two thirds of Japan is forested, and most of the rest is farmed, built on or bordered by sea. These designs look at how people and terrain meet."
+    },
+    {
+      "slug": "people-and-customs",
+      "name": "People and customs",
+      "line": "Markets, festivals and the rhythm of ordinary days.",
+      "intro": "Culture is mostly daily life. This collection looks at streets, stalls and gatherings before it looks at monuments."
+    },
+    {
+      "slug": "seasons",
+      "name": "Seasons",
+      "line": "Blossom, rain, red leaves and the hush after snow.",
+      "intro": "Japan’s traditional calendar splits the year into twenty-four solar terms, and those into seventy-two shorter ones. Small changes are worth noticing."
+    },
+    {
+      "slug": "trades-and-crafts",
+      "name": "Trades and crafts",
+      "line": "Indigo, mended cloth, clay, wood and paper.",
+      "intro": "Skills passed from hand to hand, shown through their tools, materials and patience."
+    },
+    {
+      "slug": "flora-and-fauna",
+      "name": "Flora and fauna",
+      "line": "Camellias, bamboo, cranes and wild marshland.",
+      "intro": "Plants and animals that shape gardens, textiles and stories across the Japanese islands."
+    }
   ],
   "designs": [
-    { "id": "ASP-ART-001", "slug": "morning-in-kyoto", "title": "Morning in Kyoto", "brief": "The old city before the day begins.", "story": "Kyoto sits in a basin with hills on three sides. Early light reaches the rooftops last, so the streets stay cool and blue while the ridges above them are already gold.", "palette": ["#E6D9C3", "#7A6A4F", "#F5EEDF"] },
-    { "id": "ASP-ART-002", "slug": "terraces-at-planting", "title": "Terraces at Planting", "brief": "Hillside paddies, flooded and full of sky.", "story": "Terraced paddies are called tanada. For a short time in spring they are flooded for planting, and each narrow step holds its own piece of sky.", "palette": ["#CFDDD3", "#4F6F61", "#EDF2E8"] },
-    { "id": "ASP-ART-003", "slug": "the-indigo-vat", "title": "The Indigo Vat", "brief": "A living dye and the hands that tend it.", "story": "Natural indigo is a fermented dye. Cloth comes out of the vat green and turns blue as it meets the air, and deep shades are built up over many dips.", "palette": ["#2F4560", "#9DB2C8", "#48627F"] },
-    { "id": "ASP-ART-004", "slug": "market-street-early", "title": "Market Street, Early", "brief": "Shutters up, crates out, first customers.", "story": "Covered shopping streets called shotengai run through many Japanese towns. The best hour is the first one, when the greengrocer is still stacking crates.", "palette": ["#E3B98F", "#8A4B2C", "#F2D8BD"] },
-    { "id": "ASP-ART-005", "slug": "first-snow-thatched-roofs", "title": "First Snow, Thatched Roofs", "brief": "Steep roofs built for a heavy winter.", "story": "The farmhouses of Shirakawa-go and Gokayama are known as gassho-zukuri, for roofs that meet like hands in prayer. Their steep pitch helps shed deep mountain snow.", "palette": ["#DDE3E6", "#6F8390", "#F7F9F9"] },
-    { "id": "ASP-ART-006", "slug": "cranes-over-the-marsh", "title": "Cranes over the Marsh", "brief": "Red-crowned cranes above winter reeds.", "story": "Red-crowned cranes were once thought lost from Japan. A small group was found in the Kushiro marshes of Hokkaido in the 1920s, and decades of local care helped them recover.", "palette": ["#C9CFB4", "#5D6840", "#E6E9D6"] },
-    { "id": "ASP-ART-007", "slug": "camellia-hedge", "title": "Camellia Hedge", "brief": "Glossy leaves and winter flowers.", "story": "Tsubaki, the Japanese camellia, flowers through the cold months. Its blooms often fall whole rather than petal by petal.", "palette": ["#D9968A", "#7E2F2A", "#EDC5BB"] },
-    { "id": "ASP-ART-008", "slug": "boro-patchwork", "title": "Boro Patchwork", "brief": "A pattern drawn from mended cloth.", "story": "Boro textiles were patched and repatched by rural families, especially in the cold north, where cotton was scarce. Necessity made them; later generations saw their beauty.", "palette": ["#3B4F66", "#C3CEDA", "#566C85"] },
-    { "id": "ASP-ART-009", "slug": "inland-sea", "title": "Inland Sea", "brief": "Islands behind islands, fading into haze.", "story": "The Seto Inland Sea lies between Honshu, Shikoku and Kyushu and holds hundreds of islands. On hazy days each one is a paler shade than the last.", "palette": ["#A9C6CB", "#2F5F69", "#D6E7E8"] },
-    { "id": "ASP-ART-010", "slug": "bamboo-after-rain", "title": "Bamboo After Rain", "brief": "Fresh stems, still dripping.", "story": "Bamboo shoots come up so quickly after spring rain that Japanese has a phrase for it. Ugo no takenoko, shoots after the rain, describes things appearing one after another.", "palette": ["#8FA878", "#33472A", "#BED0AB"] },
-    { "id": "ASP-ART-011", "slug": "autumn-on-the-river", "title": "Autumn on the River", "brief": "Maple leaves carried downstream.", "story": "Traveling to see autumn color is called momijigari, literally maple-leaf hunting. The color begins in the north and the high mountains, then moves south over several weeks.", "palette": ["#C9783F", "#5E2A12", "#E5A979"] },
-    { "id": "ASP-ART-012", "slug": "festival-lanterns", "title": "Festival Lanterns", "brief": "Paper light on a summer evening.", "story": "Summer festivals fill neighborhood streets with food stalls, music and rows of chochin, the folding paper lanterns often painted with the names of local sponsors.", "palette": ["#E8C06A", "#7C4E12", "#F6E1A8"] },
-    { "id": "ASP-ART-013", "slug": "twelve-places-twelve-months", "title": "Twelve Places, Twelve Months", "brief": "One landscape for each month of the year.", "story": "A calendar that moves through the country as well as the year, pairing each month with a place, a custom or a craft that belongs to it.", "palette": ["#5B7165", "#D9E1D6", "#7A8E82"] }
+    {
+      "id": "ASP-ART-001",
+      "slug": "morning-in-kyoto",
+      "title": "Morning in Kyoto",
+      "brief": "The old city before the day begins.",
+      "story": "Kyoto sits in a basin with hills on three sides. Early light reaches the rooftops last, so the streets stay cool and blue while the ridges above them are already gold.",
+      "palette": ["#E6D9C3", "#7A6A4F", "#F5EEDF"]
+    },
+    {
+      "id": "ASP-ART-002",
+      "slug": "terraces-at-planting",
+      "title": "Terraces at Planting",
+      "brief": "Hillside paddies, flooded and full of sky.",
+      "story": "Terraced paddies are called tanada. For a short time in spring they are flooded for planting, and each narrow step holds its own piece of sky.",
+      "palette": ["#CFDDD3", "#4F6F61", "#EDF2E8"]
+    },
+    {
+      "id": "ASP-ART-003",
+      "slug": "the-indigo-vat",
+      "title": "The Indigo Vat",
+      "brief": "A living dye and the hands that tend it.",
+      "story": "Natural indigo is a fermented dye. Cloth comes out of the vat green and turns blue as it meets the air, and deep shades are built up over many dips.",
+      "palette": ["#2F4560", "#9DB2C8", "#48627F"]
+    },
+    {
+      "id": "ASP-ART-004",
+      "slug": "market-street-early",
+      "title": "Market Street, Early",
+      "brief": "Shutters up, crates out, first customers.",
+      "story": "Covered shopping streets called shotengai run through many Japanese towns. The best hour is the first one, when the greengrocer is still stacking crates.",
+      "palette": ["#E3B98F", "#8A4B2C", "#F2D8BD"]
+    },
+    {
+      "id": "ASP-ART-005",
+      "slug": "first-snow-thatched-roofs",
+      "title": "First Snow, Thatched Roofs",
+      "brief": "Steep roofs built for a heavy winter.",
+      "story": "The farmhouses of Shirakawa-go and Gokayama are known as gassho-zukuri, for roofs that meet like hands in prayer. Their steep pitch helps shed deep mountain snow.",
+      "palette": ["#DDE3E6", "#6F8390", "#F7F9F9"]
+    },
+    {
+      "id": "ASP-ART-006",
+      "slug": "cranes-over-the-marsh",
+      "title": "Cranes over the Marsh",
+      "brief": "Red-crowned cranes above winter reeds.",
+      "story": "Red-crowned cranes were once thought lost from Japan. A small group was found in the Kushiro marshes of Hokkaido in the 1920s, and decades of local care helped them recover.",
+      "palette": ["#C9CFB4", "#5D6840", "#E6E9D6"]
+    },
+    {
+      "id": "ASP-ART-007",
+      "slug": "camellia-hedge",
+      "title": "Camellia Hedge",
+      "brief": "Glossy leaves and winter flowers.",
+      "story": "Tsubaki, the Japanese camellia, flowers through the cold months. Its blooms often fall whole rather than petal by petal.",
+      "palette": ["#D9968A", "#7E2F2A", "#EDC5BB"]
+    },
+    {
+      "id": "ASP-ART-008",
+      "slug": "boro-patchwork",
+      "title": "Boro Patchwork",
+      "brief": "A pattern drawn from mended cloth.",
+      "story": "Boro textiles were patched and repatched by rural families, especially in the cold north, where cotton was scarce. Necessity made them; later generations saw their beauty.",
+      "palette": ["#3B4F66", "#C3CEDA", "#566C85"]
+    },
+    {
+      "id": "ASP-ART-009",
+      "slug": "inland-sea",
+      "title": "Inland Sea",
+      "brief": "Islands behind islands, fading into haze.",
+      "story": "The Seto Inland Sea lies between Honshu, Shikoku and Kyushu and holds hundreds of islands. On hazy days each one is a paler shade than the last.",
+      "palette": ["#A9C6CB", "#2F5F69", "#D6E7E8"]
+    },
+    {
+      "id": "ASP-ART-010",
+      "slug": "bamboo-after-rain",
+      "title": "Bamboo After Rain",
+      "brief": "Fresh stems, still dripping.",
+      "story": "Bamboo shoots come up so quickly after spring rain that Japanese has a phrase for it. Ugo no takenoko, shoots after the rain, describes things appearing one after another.",
+      "palette": ["#8FA878", "#33472A", "#BED0AB"]
+    },
+    {
+      "id": "ASP-ART-011",
+      "slug": "autumn-on-the-river",
+      "title": "Autumn on the River",
+      "brief": "Maple leaves carried downstream.",
+      "story": "Traveling to see autumn color is called momijigari, literally maple-leaf hunting. The color begins in the north and the high mountains, then moves south over several weeks.",
+      "palette": ["#C9783F", "#5E2A12", "#E5A979"]
+    },
+    {
+      "id": "ASP-ART-012",
+      "slug": "festival-lanterns",
+      "title": "Festival Lanterns",
+      "brief": "Paper light on a summer evening.",
+      "story": "Summer festivals fill neighborhood streets with food stalls, music and rows of chochin, the folding paper lanterns often painted with the names of local sponsors.",
+      "palette": ["#E8C06A", "#7C4E12", "#F6E1A8"]
+    },
+    {
+      "id": "ASP-ART-013",
+      "slug": "twelve-places-twelve-months",
+      "title": "Twelve Places, Twelve Months",
+      "brief": "One landscape for each month of the year.",
+      "story": "A calendar that moves through the country as well as the year, pairing each month with a place, a custom or a craft that belongs to it.",
+      "palette": ["#5B7165", "#D9E1D6", "#7A8E82"]
+    },
+    {
+      "id": "ASP-ART-014",
+      "slug": "sakura-branch",
+      "title": "Sakura Branch",
+      "brief": "Cherry blossom on an old, dark branch.",
+      "story": "Sakura, the cherry blossom, flowers for a week or two in any one place. Gathering beneath the trees to see it is called hanami, literally flower viewing.",
+      "palette": ["#F3CFC9", "#8A4B48", "#FBE8E3"]
+    },
+    {
+      "id": "ASP-ART-015",
+      "slug": "fuji-in-blossom-season",
+      "title": "Fuji in Blossom Season",
+      "brief": "Snow on the summit, blossom at the shore.",
+      "story": "At 3,776 meters, Mount Fuji is Japan’s highest mountain. Snow often stays on the summit well into spring, so blossom and snow can share one view.",
+      "palette": ["#E8C4B8", "#4C6076", "#F4E2DA"]
+    },
+    {
+      "id": "ASP-ART-016",
+      "slug": "momiji",
+      "title": "Momiji",
+      "brief": "Red maple against a pale autumn sky.",
+      "story": "Momiji is the word for maple, and for autumn leaves in general. Traveling to see them is called momijigari, literally maple-leaf hunting.",
+      "palette": ["#EBD0AC", "#A23A27", "#F6E6CE"]
+    },
+    {
+      "id": "ASP-ART-017",
+      "slug": "itsukushima",
+      "title": "Itsukushima",
+      "brief": "The great torii, standing in the sea.",
+      "story": "The great torii of Itsukushima Shrine stands off the island of Miyajima, near Hiroshima. At high tide it seems to float; at low tide you can walk out to it. The present gate dates from 1875.",
+      "palette": ["#E5A869", "#8E3A22", "#F3D3A6"]
+    },
+    {
+      "id": "ASP-ART-018",
+      "slug": "the-great-wave",
+      "title": "The Great Wave",
+      "brief": "A towering wave, with Fuji small behind it.",
+      "story": "This design is drawn after Katsushika Hokusai’s woodblock print Under the Wave off Kanagawa, made around 1831 for his series Thirty-Six Views of Mount Fuji.",
+      "palette": ["#E6D9BF", "#274A6E", "#F4ECDB"]
+    },
+    {
+      "id": "ASP-ART-019",
+      "slug": "lakeside-pagoda",
+      "title": "Lakeside Pagoda",
+      "brief": "Three roofs above a quiet shore.",
+      "story": "Japanese pagodas usually have three or five stories, always an odd number. The tall spire on top is called the sorin.",
+      "palette": ["#E2D2BF", "#A34A37", "#F3E9DC"]
+    },
+    {
+      "id": "ASP-ART-020",
+      "slug": "fuji-desk-calendar",
+      "title": "Fuji Desk Calendar",
+      "brief": "A clear mountain view for the desk.",
+      "story": "Mount Fuji can be seen from many parts of central Honshu, and its north side is ringed by five lakes. On still days they hold its reflection.",
+      "palette": ["#EFA68F", "#31557F", "#F9D6C8"]
+    },
+    {
+      "id": "ASP-ART-021",
+      "slug": "the-great-wave-tote",
+      "title": "The Great Wave Tote",
+      "brief": "Hokusai’s wave, carried on the shoulder.",
+      "story": "The wave is drawn after Katsushika Hokusai’s woodblock print Under the Wave off Kanagawa, made around 1831. Here the sea runs to the edge of the cloth.",
+      "palette": ["#EDE3CF", "#274A6E", "#F7F1E4"]
+    },
+    {
+      "id": "ASP-ART-022",
+      "slug": "hydrangea-after-rain",
+      "title": "Hydrangea After Rain",
+      "brief": "Blue blooms from the rainy season.",
+      "story": "Ajisai, the hydrangea, flowers through the early-summer rains. The same plant can bloom blue or pink, depending largely on how acidic its soil is.",
+      "palette": ["#A9BBC4", "#4F6A52", "#D7DEE8"]
+    },
+    {
+      "id": "ASP-ART-023",
+      "slug": "snow-pine-and-fuji",
+      "title": "Snow Pine and Fuji",
+      "brief": "Fresh snow on the pines, Fuji beyond.",
+      "story": "Pines stay green all winter, which is why they stand for long life in Japanese art. Going out to admire fresh snow has a name too: yukimi.",
+      "palette": ["#C6D0D8", "#3C5263", "#EDF1F4"]
+    }
   ]
 }

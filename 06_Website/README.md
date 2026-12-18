@@ -15,17 +15,17 @@ npm test
 | --- | --- |
 | `../04_Products/catalogue.csv` | Products, variants, prices |
 | `content/designs.json` | Titles, stories, categories, collections |
-| `content/journal.json` | Articles. Set `status` to `approved` to allow publishing |
+| `content/journal.json` | Articles on the Inspirations page. `image` names a site image to show instead of the design. Set `status` to `approved` to allow publishing |
 | `content/policies.json` | Policies. Text in `[[double brackets]]` is an open question |
-| `content/business.json` | Business name, email, address, domain |
+| `content/business.json` | Business name, email, address, domain, and `newsletter`, the sign-up form address |
 | `templates/`, `public/` | Page templates, styles, browser scripts |
 
 ## Adding artwork
 Put files in `artwork/`. The live server picks them up.
 
 - `ASP-ART-001.jpg` is the artwork itself. The site places it in a frame, bag, flask or calendar.
-- `ASP-ART-001-2.jpg`, `-3` and so on are extra photos for the product page.
-- `home-hero.jpg` replaces the drawn room on the homepage. Keep the left side calm, because text sits on it.
+- `ASP-ART-001-2.jpg`, `-3` and so on are photos of the product. The first one is also used on cards and category tiles.
+- `home-hero`, `art-islands`, `sakura-sprig` and `season-spring`, `-summer`, `-autumn`, `-winter` are the homepage images. Keep the left of the hero and the right of `art-islands` calm, because text sits on them.
 
 JPEG, PNG, WebP, AVIF and TIFF all work. The build makes smaller copies and warns when a file is too small to print.
 
@@ -38,6 +38,9 @@ Every push to `main` runs the tests, builds the preview and publishes it at http
 The site sits in a subfolder there, so the workflow builds with `--base=/aspect-print-studio`. Leave that option out for a site at the root of its own domain.
 
 GitHub Pages ignores `public/_headers`, so the security headers apply only on Cloudflare. Only committed artwork appears on the published site.
+
+## Newsletter
+Until `newsletter` is set, the preview form sends nothing and says so, and a public build leaves it out. When you set it, also add that address to `form-action` in `public/_headers`.
 
 ## Cart
 The browser stores SKUs and quantities only. The checkout server must look up prices itself and never accept a total from the browser.

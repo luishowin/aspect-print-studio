@@ -4,6 +4,7 @@ import { FORMATS } from "../scripts/data.mjs";
 export function product(site, design) {
   const { category: c, collection, variants } = design;
   const first = variants[0];
+  const [photo, ...photos] = design.photos;
   const size = FORMATS[first.format];
   const related = [
     ...site.designs.filter((d) => d !== design && d.collection === collection),
@@ -15,9 +16,10 @@ export function product(site, design) {
 <nav class="crumbs wrap" aria-label="Breadcrumb"><a href="/shop/">Shop</a><span aria-hidden="true">/</span><a href="/shop/${c.slug}/">${e(c.name)}</a></nav>
 <div class="wrap product" data-product>
   <div class="gallery">
-    ${visual(design, { eager: true, sizes: "(min-width: 900px) 36vw, 70vw" })}
+    ${photo ? img(photo, { alt: `${design.title}, ${c.singular.toLowerCase()}`, sizes: "(min-width: 900px) 55vw, 92vw", eager: true }) : ""}
+    ${visual(design, { eager: !photo, sizes: "(min-width: 900px) 36vw, 70vw" })}
     ${design.image.placeholder ? `<p class="artnote">Artwork to come. ${design.id}, at least ${size.width.toLocaleString("en-US")} × ${size.height.toLocaleString("en-US")} px.</p>` : ""}
-    ${design.photos.map((p, i) => img(p, { alt: `${design.title}, photo ${i + 2}`, sizes: "(min-width: 900px) 55vw, 92vw" })).join("")}
+    ${photos.map((p, i) => img(p, { alt: `${design.title}, photo ${i + 2}`, sizes: "(min-width: 900px) 55vw, 92vw" })).join("")}
   </div>
   <div class="buy">
     <h1>${e(design.title)}</h1>
@@ -26,7 +28,7 @@ export function product(site, design) {
     <form data-add>
       ${
         variants.length > 1
-          ? `<fieldset><legend>Choose a size and finish</legend>${variants
+          ? `<fieldset><legend>Choose a size</legend>${variants
               .map((v, i) => `<label class="option"><input type="radio" name="sku" value="${e(v.sku)}" data-price="${money(v.price)}" data-format="${e(v.format)}"${i ? "" : " checked"}><span>${e(v.variant)}</span><span>${money(v.price)}</span></label>`)
               .join("")}</fieldset>`
           : `<input type="hidden" name="sku" value="${e(first.sku)}">`

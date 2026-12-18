@@ -1,9 +1,27 @@
 [
   {
+    "slug": "the-art-islands",
+    "title": "The Art Islands",
+    "summary": "From the contemporary art of Naoshima to the textile traditions of Amami Ōshima, two islands with their own way of making.",
+    "image": "art-islands",
+    "status": "draft",
+    "topic": "Regional inspirations",
+    "body": [
+      "Much of what we think of as Japanese art comes from a few large cities. Some of the most distinctive work comes from its islands.",
+      "## Naoshima",
+      "Naoshima is a small island in the Seto Inland Sea, between Honshu and Shikoku. Since the Benesse House Museum opened there in 1992, museums, installations and outdoor works have spread across Naoshima and the islands around it. Many of the buildings are by the architect Tadao Ando.",
+      "The island’s best-known sight is Yayoi Kusama’s yellow **Pumpkin**, which stands at the end of a pier with nothing behind it but water.",
+      "## Amami Ōshima",
+      "Far to the south, between Kyushu and Okinawa, Amami Ōshima is known for **Ōshima tsumugi**, a silk cloth. The thread is dyed with a local wood and then with iron-rich mud, over and over, until it reaches a deep, soft black.",
+      "## What we take from them",
+      "Not a picture of either place, but an attitude. Art can belong to its landscape, and a material can come straight out of the ground it is made on."
+    ]
+  },
+  {
     "slug": "why-rice-terraces-turn-to-mirrors",
     "title": "Why rice terraces turn to mirrors each spring",
     "summary": "For a short time each year, hillsides across Japan fill with water and sky.",
-    "design": "ASP-ART-002",
+    "design": "ASP-ART-015",
     "status": "draft",
     "topic": "Places",
     "body": [
@@ -22,7 +40,7 @@
     "slug": "how-high-to-hang-a-print",
     "title": "How high to hang a print",
     "summary": "Three measurements that make almost any piece of art look settled on the wall.",
-    "design": "ASP-ART-001",
+    "design": "ASP-ART-014",
     "status": "draft",
     "topic": "At home",
     "body": [
@@ -35,6 +53,7 @@
       "Art above furniture tends to look right at around two thirds of the furniture’s width. One large print can do it, and so can a pair hung 2 to 3 inches apart.",
       "## Try it in paper first",
       "Cut a sheet of paper to the frame’s outer size and tape it up for a day. Look at it from the doorway and from your usual chair before you make a hole."
-    ]
+    ],
+    "image": "home-hero"
   }
 ]

@@ -19,12 +19,42 @@ function showCount() {
   const badge = $("[data-cart-count]");
   const n = cart.count(cart.read(storage));
   badge.textContent = n;
-  badge.hidden = n === 0;
   badge.parentElement.setAttribute("aria-label", n ? `Cart, ${n} ${n === 1 ? "item" : "items"}` : "Cart, empty");
 }
 
 setupMenu($(".menu"));
 setupReveal();
+
+// Escape closes an open submenu, until the pointer or focus moves on.
+const mainNav = $(".main-nav");
+document.addEventListener("keydown", (event) => { if (event.key === "Escape") mainNav.classList.add("dismissed"); });
+for (const type of ["pointerover", "focusin"]) mainNav.addEventListener(type, () => mainNav.classList.remove("dismissed"));
+
+const signUp = $("[data-newsletter-preview]");
+if (signUp) {
+  $("button", signUp).disabled = false;
+  signUp.addEventListener("submit", (event) => {
+    event.preventDefault();
+    $("[data-newsletter-status]").textContent = "Sign-up isn’t connected in this preview, so nothing was sent.";
+  });
+}
+
+const searchPage = $("[data-search]");
+if (searchPage) {
+  const box = $("form", searchPage), input = $("input", box), cards = [...searchPage.querySelectorAll("[data-words]")];
+  const filter = () => {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    for (const item of cards) item.hidden = !words.every((word) => item.dataset.words.includes(word));
+    const n = cards.filter((item) => !item.hidden).length;
+    $("[data-search-status]").textContent = n ? `${n} ${n === 1 ? "design" : "designs"}` : "Nothing matches. Try a season, a subject or a product.";
+  };
+  box.hidden = false;
+  input.value = new URLSearchParams(location.search).get("q") ?? "";
+  input.addEventListener("input", filter);
+  box.addEventListener("submit", (event) => event.preventDefault());
+  filter();
+  input.focus();
+}
 
 const form = $("[data-add]");
 if (form) {

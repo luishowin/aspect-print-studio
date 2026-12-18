@@ -9,11 +9,11 @@
 | `product_name` | For your reference. The site title comes from `designs.json` |
 | `category`, `collection` | Must match the names in `designs.json` |
 | `artwork_version`, `artwork_source` | For example `v1.2`, and original, licensed or AI-assisted |
-| `format` | framed, unframed, tote, flask or calendar |
+| `format` | wood, canvas, metal, tote or calendar. The archived range also uses framed, unframed and flask |
 | `gelato_product_uid` | From the Gelato catalogue |
 | `price_usd`, `price_status` | Status is sample or confirmed |
 | `quality_approval` | pending or approved, after seeing a physical sample |
-| `publication_status` | draft, live or archived |
+| `publication_status` | draft, live or archived. Archived designs, and any category or collection left empty, are hidden from the site |
 
 A public build accepts only variants marked **live**. Each needs a confirmed price, quality approval, dimensions and a Gelato UID. All current prices are samples.
 
